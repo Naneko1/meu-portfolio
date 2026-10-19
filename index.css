@@ -1,0 +1,801 @@
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS
+======================================== */
+
+:root {
+    --background: #171b19;
+    --surface: #222925;
+    --surface-light: #2d3530;
+    --green: #b8ef65;
+    --green-hover: #a4dc4e;
+    --text: #f5f7f4;
+    --text-muted: #c5cec7;
+    --border: #3b463e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: min(1160px, 92%);
+    margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+    overflow-wrap: break-word;
+}
+
+p {
+    overflow-wrap: break-word;
+}
+
+/* ========================================
+   2. MENU DE NAVEGAÇÃO
+======================================== */
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    flex-shrink: 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--green);
+}
+
+.logo span {
+    color: var(--text);
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px 27px;
+    list-style: none;
+}
+
+.navbar ul a {
+    display: inline-block;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    transition: color 0.2s ease;
+}
+
+.navbar ul a:hover {
+    color: var(--green);
+}
+
+.navbar ul .nav-contact {
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+}
+
+.navbar ul .nav-contact:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* ========================================
+   3. APRESENTAÇÃO PRINCIPAL
+======================================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    align-items: center;
+    gap: clamp(30px, 5vw, 70px);
+    padding: 75px 0 90px;
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.hero h1 {
+    margin-bottom: 20px;
+    font-size: clamp(2.5rem, 5vw, 4.4rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.12;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.projects-heading h2 span {
+    color: var(--green);
+}
+
+.hero h2 {
+    margin-bottom: 20px;
+    color: var(--text);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 500;
+}
+
+.hero-description {
+    max-width: 570px;
+    margin-bottom: 28px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+/* Botões */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 27px;
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 47px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.button-primary {
+    background: var(--green);
+    color: #192016;
+}
+
+.button-primary:hover {
+    background: var(--green-hover);
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.button-secondary:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* Tecnologias */
+
+.hero-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.hero-skills span {
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+/* ========================================
+   4. FOTO DE PERFIL
+======================================== */
+
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    isolation: isolate;
+}
+
+.visual-glow {
+    position: absolute;
+    z-index: -1;
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(184, 239, 101, 0.09);
+    filter: blur(55px);
+    pointer-events: none;
+}
+
+.profile-card {
+    position: relative;
+    width: min(100%, 340px);
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+}
+
+.profile-image {
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--surface-light);
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.profile-name {
+    margin-top: 17px;
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.profile-role {
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.profile-divider {
+    height: 1px;
+    margin: 16px 0;
+    background: var(--border);
+}
+
+.profile-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding-bottom: 5px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* Os elementos flutuantes foram removidos para evitar sobreposição. */
+
+.floating-tag {
+    display: none;
+}
+
+/* ========================================
+   5. SEÇÃO SOBRE E FORMAÇÃO
+======================================== */
+
+.about-section {
+    margin: 0 -4.35%;
+    padding: 80px 4.35%;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: #1d231f;
+}
+
+.section-heading {
+    max-width: 720px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.section-heading .eyebrow {
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -1px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+.info-card {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.info-card:hover {
+    border-color: rgba(184, 239, 101, 0.65);
+    transform: translateY(-3px);
+}
+
+.card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(184, 239, 101, 0.2);
+    border-radius: 9px;
+    background: rgba(184, 239, 101, 0.09);
+    color: var(--green);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.info-card h3 {
+    margin-bottom: 13px;
+    font-size: 1.15rem;
+}
+
+.info-card p {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.85;
+}
+
+/* ========================================
+   6. PROJETOS EM DESTAQUE
+======================================== */
+
+.projects-section {
+    padding: 80px 0;
+}
+
+.projects-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.projects-heading .eyebrow {
+    margin-bottom: 10px;
+}
+
+.projects-heading h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: -1px;
+}
+
+.text-link {
+    display: inline-block;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--green);
+    color: var(--green);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.text-link:hover {
+    color: var(--text);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.project-card:hover {
+    border-color: rgba(184, 239, 101, 0.6);
+    transform: translateY(-3px);
+}
+
+.project-number {
+    margin-bottom: 18px;
+    color: var(--green);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.project-symbol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-light);
+    color: var(--green);
+    font-size: 1.3rem;
+}
+
+.project-card h3 {
+    margin-bottom: 13px;
+    font-size: 1.25rem;
+}
+
+.project-card p {
+    margin-bottom: 23px;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.85;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.project-tags span {
+    padding: 5px 10px;
+    border: 1px solid rgba(184, 239, 101, 0.18);
+    border-radius: 5px;
+    background: rgba(184, 239, 101, 0.07);
+    color: var(--green);
+    font-size: 0.79rem;
+}
+
+/* ========================================
+   7. RODAPÉ
+======================================== */
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.footer-link {
+    color: var(--green);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.footer-link:hover {
+    color: var(--text);
+}
+
+/* ========================================
+   8. PÁGINA DE CONTATO
+======================================== */
+
+.contact-section {
+    width: min(700px, 100%);
+    margin: 0 auto;
+    padding: 70px 0 90px;
+}
+
+.contact-section h1 {
+    margin-bottom: 15px;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.contact-section > p {
+    margin-bottom: 30px;
+    color: var(--text-muted);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form label {
+    display: block;
+    color: var(--text);
+    font-size: 0.94rem;
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--green);
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-form button {
+    align-self: flex-start;
+    cursor: pointer;
+}
+
+/* ========================================
+   9. TABLETS
+======================================== */
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+        gap: 30px;
+        padding: 60px 0 70px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 5vw, 3.4rem);
+        letter-spacing: -1.5px;
+    }
+
+    .profile-card {
+        max-width: 300px;
+    }
+
+    .profile-image {
+        height: 310px;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .info-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .about-section {
+        margin-left: -4.35%;
+        margin-right: -4.35%;
+    }
+}
+
+/* ========================================
+   10. CELULARES
+======================================== */
+
+@media (max-width: 620px) {
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        min-height: auto;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 18px 0;
+    }
+
+    .navbar ul {
+        justify-content: center;
+        gap: 8px 17px;
+    }
+
+    .navbar ul a {
+        font-size: 0.85rem;
+    }
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 38px;
+        padding: 50px 0 60px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content > .eyebrow {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 10vw, 3.5rem);
+        letter-spacing: -1.5px;
+    }
+
+    .hero h2 {
+        font-size: 1.15rem;
+    }
+
+    .hero-description {
+        margin-right: auto;
+        margin-left: auto;
+        font-size: 0.95rem;
+    }
+
+    .hero-buttons,
+    .hero-skills {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+    }
+
+    .profile-card {
+        width: min(100%, 320px);
+    }
+
+    .profile-image {
+        height: 330px;
+    }
+
+    .about-section {
+        margin-left: -4.35%;
+        margin-right: -4.35%;
+        padding: 60px 4.35%;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .info-grid,
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .info-card:last-child {
+        grid-column: auto;
+    }
+
+    .info-card,
+    .project-card {
+        padding: 24px;
+    }
+
+    .projects-section {
+        padding: 60px 0;
+    }
+
+    .projects-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+}
+
+/* ========================================
+   11. CELULARES PEQUENOS
+======================================== */
+
+@media (max-width: 380px) {
+    .container {
+        width: 94%;
+    }
+
+    .navbar ul {
+        gap: 8px 12px;
+    }
+
+    .hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .profile-image {
+        height: 290px;
+    }
+
+    .info-card,
+    .project-card {
+        padding: 20px;
+    }
+}
