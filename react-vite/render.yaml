@@ -2,6 +2,7 @@ services:
   - type: web
     name: portfolio-react-vite
     runtime: static
+    rootDir: react-vite
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist
     routes:
